@@ -1,1 +1,36 @@
-3411. Maximum Subarray With Equal Products
+class Solution {
+public:
+    int maxLength(vector<int>& nums) {
+        int n = nums.size();
+        vector<int> primes = {2, 3, 5, 7};
+        vector<int> cnt(4, 0);
+        int left = 0;
+        int ans = 2;
+        for (int right = 0; right < n; right++) {
+            for (int k = 0; k < 4; k++) {
+                if (nums[right] % primes[k] == 0) {
+                    cnt[k]++;
+                }
+            }
+            while (true) {
+                bool valid = true;
+                for (int k = 0; k < 4; k++) {
+                    if (cnt[k] > 1) {
+                        valid = false;
+                        break;
+                    }
+                }
+                if (valid)
+                    break;
+                for (int k = 0; k < 4; k++) {
+                    if (nums[left] % primes[k] == 0) {
+                        cnt[k]--;
+                    }
+                }
+                left++;
+            }
+            ans = max(ans, right - left + 1);
+        }
+        return ans;
+    }
+};
