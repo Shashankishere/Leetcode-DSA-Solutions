@@ -1,1 +1,9 @@
-3360. Stone Removal Game
+class Solution {
+public:
+    bool win(int n, int k) {
+        if (n < k)
+            return false;
+        return !win(n - k, k - 1);
+    }
+    bool canAliceWin(int n) { return win(n, 10); }
+};
