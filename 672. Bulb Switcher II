@@ -1,1 +1,29 @@
-
+class Solution {
+public:
+    int flipLights(int n, int presses) {
+        n = min(n, 6);
+        int initial = (1 << n) - 1;
+        int button[4] = {0, 0, 0, 0};
+        for (int i = 0; i < n; i++) {
+            button[0] |= (1 << i);
+            if ((i + 1) % 2 == 0)
+                button[1] |= (1 << i);
+            if ((i + 1) % 2 == 1)
+                button[2] |= (1 << i);
+            if ((i + 1) % 3 == 1)
+                button[3] |= (1 << i);
+        }
+        unordered_set<int> states;
+        states.insert(initial);
+        for (int p = 0; p < presses; p++) {
+            unordered_set<int> next;
+            for (int state : states) {
+                for (int j = 0; j < 4; j++) {
+                    next.insert(state ^ button[j]);
+                }
+            }
+            states = next;
+        }
+        return states.size();
+    }
+};
