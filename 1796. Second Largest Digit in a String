@@ -1,1 +1,22 @@
+class Solution {
+public:
+    int secondHighest(string s) {
+        int freq[10] = {0};
+        for (char c : s) {
+            if (c >= '0' && c <= '9') {
+                freq[c - '0'] = 1;
+            }
+        }
+        int count = 0;
+        for (int i = 9; i >= 0; i--) {
+            if (freq[i] == 1) {
+                count++;
+                if (count == 2) {
+                    return i;
+                }
+            }
+        }
+        return -1;
+    }
+};
 
